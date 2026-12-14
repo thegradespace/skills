@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck title</title>
+<!--
+  A starting point for gs-present decks. Keep the structure, replace the look and the slides.
+
+  Rules that keep PowerPoint, PDF and image export working (scripts/export.py):
+  - every slide is <section class="slide">, 1920x1080, and slides stack down the page when no script runs;
+  - speaker notes are <aside class="notes"> inside the slide;
+  - the first heading on a slide is its title;
+  - controls that are not part of a slide carry data-export="hide".
+
+  Presenting: arrow keys, space or a click move on; F is full screen; N shows the notes;
+  G then a number jumps to a slide. The address keeps the slide number, so a link opens on it.
+-->
+<style>
+  :root {
+    /* Swap these for the chosen style in styles.md. */
+    --bg: #F6F7FB; --card: #FFFFFF; --ink: #14162B; --ink-2: #4A4F66;
+    --accent: #241AD0; --accent-2: #F5A524; --line: #DFE2EC;
+    --head: "Jost", "Century Gothic", "Avenir Next", sans-serif;
+    --body: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0B0C14; }
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0; }
+  .slide {
+    width: 1920px; height: 1080px; flex: none; position: relative; overflow: hidden;
+    background: var(--bg); color: var(--ink); font: 400 34px/1.4 var(--body);
+    padding: 96px 120px; display: flex; flex-direction: column;
+  }
+  .slide h1, .slide h2 { font-family: var(--head); font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  .slide h1 { font-size: 112px; line-height: 1.02; }
+  .slide h2 { font-size: 64px; line-height: 1.08; max-width: 1500px; }
+  .slide p { margin: 0; }
+  .slide ul, .slide ol { margin: 0; padding-left: 1.2em; }
+  .slide li + li { margin-top: 0.5em; }
+  .kicker { font: 600 26px/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .lede { font-size: 40px; color: var(--ink-2); max-width: 1300px; }
+  .body { margin-top: 56px; flex: 1; min-height: 0; }
+  .source { margin-top: auto; font-size: 22px; color: var(--ink-2); }
+  .notes { display: none; }
+
+  /* Title slide */
+  .slide.title { justify-content: flex-end; }
+  .slide.title .lede { margin-top: 36px; }
+
+  /* Two columns: words beside a picture or a chart */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .figure { border-radius: 20px; overflow: hidden; background: var(--card); height: 100%; }
+  .figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* One big number */
+  .number { font: 600 300px/0.9 var(--head); letter-spacing: -0.04em; color: var(--accent); }
+
+  /* A photograph filling the slide, with a scrim so the words stay readable */
+  .slide.photo { color: #fff; justify-content: flex-end; background: #111 center/cover; }
+  .slide.photo::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.78) 100%); }
+  .slide.photo > * { position: relative; }
+  .slide.photo .kicker { color: #fff; }
+  .photo-credit { position: absolute !important; right: 40px; bottom: 28px; font-size: 18px; color: rgba(255,255,255,.75); }
+
+  /* Credits slide */
+  .credits { font-size: 26px; line-height: 1.5; color: var(--ink-2); columns: 2; column-gap: 80px; }
+  .credits li { break-inside: avoid; }
+
+  /* Presenting: one slide at a time, scaled to the window */
+  html.present, html.present body { height: 100%; overflow: hidden; }
+  html.present .deck { display: block; padding: 0; position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--fit, 1)); }
+  html.present .slide { position: absolute; inset: 0; }
+  html.present .slide:not(.active) { display: none; }
+  .hud { position: fixed; right: 16px; bottom: 12px; font: 500 13px/1 system-ui, sans-serif; color: rgba(255,255,255,.55); }
+  .notes-panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 36vh; overflow: auto; padding: 18px 24px;
+    background: rgba(10,10,16,.94); color: #fff; font: 400 18px/1.5 system-ui, sans-serif; white-space: pre-wrap; display: none; }
+  html.show-notes .notes-panel { display: block; }
+  @media print { .hud, .notes-panel { display: none; } }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <section class="slide title">
+    <p class="kicker">Who it is for, and when</p>
+    <h1>The claim the whole deck makes</h1>
+    <p class="lede">One sentence on what you want from the room.</p>
+    <aside class="notes">What to say on this slide. Notes become speaker notes in PowerPoint.</aside>
+  </section>
+
+  <section class="slide">
+    <h2>A title that states the point, not the topic</h2>
+    <div class="body cols">
+      <ul>
+        <li>The evidence, in the fewest words that carry it</li>
+        <li>What it means for them</li>
+        <li>What you want them to do about it</li>
+      </ul>
+      <div class="figure"><!-- <img src="assets/stock/photo.jpg" alt="What the photo shows"> --></div>
+    </div>
+    <p class="source">Source: where the figure comes from</p>
+    <aside class="notes">Detail that would crowd the slide belongs here.</aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The number that matters</p>
+    <div class="body"><div class="number">[n]</div><p class="lede">What the number measures, and against what.</p></div>
+    <h2 style="font-size:44px">The point the number makes</h2>
+    <p class="source">Source: [needs figure]</p>
+    <aside class="notes"></aside>
+  </section>
+
+  <section class="slide photo" style="background-image:url('')">
+    <p class="kicker">A moment, not a bullet list</p>
+    <h2>One line that the picture makes true</h2>
+    <p class="photo-credit">Photo: [name] on [source]</p>
+    <aside class="notes"></aside>
+  </section>
+
+  <section class="slide">
+    <h2>Photo credits</h2>
+    <ul class="body credits">
+      <li>Slide 4: Photo by [name] on [source]</li>
+    </ul>
+    <aside class="notes">Leave this slide out when the deck uses no stock photos.</aside>
+  </section>
+
+</main>
+<div class="hud" data-export="hide"></div>
+<div class="notes-panel" data-export="hide"></div>
+<script>
+(function () {
+  const slides = [...document.querySelectorAll(".slide")];
+  const hud = document.querySelector(".hud"), panel = document.querySelector(".notes-panel");
+  let at = Math.min(slides.length, Math.max(1, parseInt(location.hash.slice(1), 10) || 1)) - 1, typed = "";
+  // Printing and export need the slides stacked at full size, so presenting is switched off for them.
+  if (document.documentElement.classList.contains("gs-export")) return;
+  document.documentElement.classList.add("present");
+  function fit() {
+    document.documentElement.style.setProperty("--fit", Math.min(innerWidth / 1920, innerHeight / 1080));
+  }
+  function show(n) {
+    at = Math.min(slides.length - 1, Math.max(0, n));
+    slides.forEach((s, i) => s.classList.toggle("active", i === at));
+    hud.textContent = (at + 1) + " / " + slides.length;
+    const notes = slides[at].querySelector(".notes");
+    panel.textContent = notes ? notes.textContent.trim() : "";
+    history.replaceState(null, "", "#" + (at + 1));
+  }
+  addEventListener("resize", fit);
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { show(at + 1); e.preventDefault(); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { show(at - 1); e.preventDefault(); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (e.key === "n" || e.key === "N") document.documentElement.classList.toggle("show-notes");
+    else if (/^\d$/.test(e.key)) typed += e.key;
+    else if ((e.key === "g" || e.key === "G") && typed) { show(parseInt(typed, 10) - 1); typed = ""; }
+  });
+  addEventListener("click", (e) => { if (!e.target.closest("a, button, .notes-panel")) show(at + (e.clientX < innerWidth / 3 ? -1 : 1)); });
+  addEventListener("beforeprint", () => document.documentElement.classList.remove("present"));
+  addEventListener("afterprint", () => { document.documentElement.classList.add("present"); show(at); });
+  fit(); show(at);
+})();
+</script>
+</body>
+</html>
