@@ -12,7 +12,7 @@ Read `brand.md` beside this file for Gradespace decks. For a client deck, use th
 If the user names a style or the message has a `Style:` line, read `styles.md` beside this file and use that style with any colour, font or background changes given. Saved styles are in `.gradespace/styles/` or `~/.gradespace/styles/`.
 
 1. **Pin the brief.** Audience, the decision or change you want from them, time available, and where it will be shown or sent. Build the deck once as HTML and export every format from it (step 6), so the user never has to choose up front. Decide sensible defaults instead of asking.
-2. **Storyline first.** Write one sentence per slide as a claim, so that reading only the titles tells the whole story. Show this outline first for any deck over about 10 slides. Plan about one slide per minute.
+2. **Storyline first.** Write one sentence per slide as a claim, so that reading only the titles tells the whole story. Edit all slide text and speaker notes with [`unslop`](../unslop/SKILL.md). Show this outline first for any deck over about 10 slides. Plan about one slide per minute.
    - **Pitch:** their problem, why it matters now, your approach, proof, what it costs, next step.
    - **Training:** what they'll be able to do, teach, show an example, practise, recap, use it tomorrow.
    - **Audit:** verdict, what's good, ranked risks with evidence, a plan, the decision needed. Use findings from `assess-repo` or `audit-website` when available, and only include verified ones.
@@ -50,6 +50,10 @@ If the user names a style or the message has a `Style:` line, read `styles.md` b
 7. **Check before delivering.** Look at every exported PNG, not just the first. Fix overflow, overlaps, small text (nothing under about 18pt in a live deck, which is 36 px on these slides), weak contrast, words over the busy part of a photo, and titles that don't state a point. Read the export report: the slide count and titles should match the storyline, `without_notes` lists slides that still need notes, and a `warning` means a slide's content overflows its frame. If you can't render it, say so.
 
 Deliver the files, the title-only storyline, the credits (`CREDITS.md`) and anything the user must supply. Say how long it runs at about a minute a slide.
+
+## Linked skills
+
+A link such as `../unslop/SKILL.md` is another skill, in the folder next to this one. Read it and follow all of it. If it isn't installed, do that step yourself as well as you can, and say which skill would have helped.
 
 ## Run record
 

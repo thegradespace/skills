@@ -19,7 +19,7 @@ Restate the question in one sentence, with who it's for and the decision it feed
 
 ## 3. Check
 
-- Every figure, quote and claim in the report must come from a source you read. Never invent statistics, quotes or citations. If you can't find a number, say so and mark it as a gap.
+- Every figure, quote and claim in the report must come from a source you read. Never invent statistics, quotes or citations. If you can't find a number, say so and mark it as a gap. When only a person can fill the gap, offer [`to-questionnaire`](../to-questionnaire/SKILL.md).
 - Where sources disagree, say which you trust more and why.
 - Flag anything that may be out of date, and the date of the newest source.
 
@@ -46,7 +46,13 @@ What we couldn't confirm, and what would change the answer.
 [1] Publisher, "Title", date. URL
 ```
 
+Edit the report and the reply with [`unslop`](../unslop/SKILL.md) before you deliver them. Leave quotes, figures and hedges about the evidence as they are.
+
 Offer a PDF (with the `pdf` skill) or slides (with gs-present) if the user will share it.
+
+## Linked skills
+
+A link such as `../unslop/SKILL.md` is another skill, in the folder next to this one. Read it and follow all of it. If it isn't installed, do that step yourself as well as you can, and say which skill would have helped.
 
 ## Run record
 

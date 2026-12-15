@@ -97,7 +97,8 @@ word count; always use the script.
    boxes that count characters, and `--sections` for `behaviours.md`, one `## ` heading per
    statement). It prints exact counts and flags: AI-sounding phrases, "responsible for",
    "we" in behaviour statements, sentences over 40 words, repeated openers, unfilled `[NEEDS]`.
-3. **Fix every flag** by rewording in the user's voice. Read each paragraph as the panel would:
+3. **Fix every flag** by rewording in the user's voice, and apply the rules in
+   [`unslop`](../unslop/SKILL.md) in full. The advert's own wording stays where it answers a criterion. Read each paragraph as the panel would:
    it should sound like a capable person talking about their own work, not a template.
 4. **Over the limit?** Rewrite to fit, aiming for 90 to 100% of the limit. Cut in this order:
    situation and context, repeated points, adjectives and adverbs, then merge sentences. Never
@@ -152,3 +153,7 @@ one question at a time, scoring each answer against the criteria.
 
 End each run with: what you found or prepared, what needs the user, what you submitted (only
 with their go) and the next closing date.
+
+## Linked skills
+
+A link such as `../unslop/SKILL.md` is another skill, in the folder next to this one. Read it and follow all of it. If it isn't installed, do that step yourself as well as you can, and say which skill would have helped.

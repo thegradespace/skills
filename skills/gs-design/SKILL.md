@@ -9,7 +9,7 @@ If the project has `.gradespace/brief.md`, read it first and follow it.
 
 Read `brand.md` beside this file for Gradespace work. For a client's work, find their brand in their repo or site first.
 
-1. **Pin the brief.** What it is, who sees it, where it appears, its exact size and the one thing it must say. Decide sensible defaults instead of asking, unless the answer would change the work. If working inside a repo, read its tokens and components and reuse them.
+1. **Pin the brief.** What it is, who sees it, where it appears, its exact size and the one thing it must say. Decide sensible defaults instead of asking, unless the answer would change the work. If working inside a repo, read its tokens and components and reuse them. To try versions inside the running app instead of as mockups, use the [`prototype`](../prototype/ui.md) skill, if it is installed.
 2. **Have a point of view.** Pick one strong idea and a clear hierarchy, not a generic template. Avoid the usual AI look: purple gradients, floating cards, emoji icons, centred everything and filler slogans.
    **Always make 3 to 4 variants** unless the user asks for a set number or is refining one they already chose. They must be different ideas, in layout, image or message, not one design with changed colours. Show them side by side and label them A, B, C, D with one line on each idea, then say which you recommend and why. Once the user picks, refine only that one and produce the final sizes.
 

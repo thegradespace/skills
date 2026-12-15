@@ -11,13 +11,15 @@ A council gives the user independent opinions before a decision: ship or not, op
 
 ## 1. Frame the decision
 
-State in one sentence what is being decided, and by when it matters. If the user gave options, list them; if not, the options are usually "go ahead as it is", "go ahead with changes" and "don't". If you can't state the decision, ask the user one question, then go on.
+State in one sentence what is being decided, and by when it matters. If the user gave options, list them; if not, the options are usually "go ahead as it is", "go ahead with changes" and "don't". If you can't state the decision, ask the user one question, then go on. If the plan itself is still vague, work it out first with [`grilling`](../grilling/SKILL.md).
 
 Gather what the advisers need to see into `.gradespace/council/<YYYY-MM-DD-short-name>/` in the project (add `.gradespace/` to `.git/info/exclude`):
 
-- **Code or changes:** the diff (`git diff <base>...HEAD > material/change.diff`), plus the full text of the files it touches when the diff alone would mislead. Note the test results you have, with the command that produced them.
+- **Code or changes:** the diff (`git diff <base>...HEAD > material/change.diff`), plus the full text of the files it touches when the diff alone would mislead. Note the test results you have, with the command that produced them. For a risky change, run [`blast-radius`](../blast-radius/SKILL.md) first and add its writeup, with each fact marked proven or unproven.
 - **A design:** each screen or graphic as a PNG at its real size (desktop and phone for anything responsive), plus the source file. Advisers judge what they can see, so never send a description in place of the picture.
 - **A plan or decision:** the plan as written, the constraints (time, money, people, what can't change), and what is already known or ruled out.
+
+**Use the right tool for the question.** A council gives opinions on a decision. To have models try to break a change and prove each failure with a run, use [`interrogate`](../interrogate/SKILL.md), and add its findings here if a decision still needs making. To have models build rival versions, use [`arena`](../arena/SKILL.md). To check whether a change does what was asked, use [`spec-review`](../spec-review/SKILL.md). When the decision is made and would be hard to reverse, offer to record it with [`domain-modeling`](../domain-modeling/SKILL.md).
 
 Then write `brief.md` there: the decision, the options, the context a newcomer needs, the constraints, and the list of material. **Keep your own opinion out of it.** Don't say which option you prefer, don't describe the work as good or nearly done, and don't suggest what to look for. An adviser who is handed a conclusion returns it. Never put secrets in the brief or the material.
 
@@ -126,6 +128,10 @@ Hold one only when the advisers split on something that matters and a fact could
 ## Cost
 
 Every seat is a full read of the material by a capable model. Before seating more than three, or sending a very large diff, tell the user roughly how big the job is. For a small or easily reversed decision, say that a council is more than it needs and offer a single second opinion instead.
+
+## Linked skills
+
+A link such as `../unslop/SKILL.md` is another skill, in the folder next to this one. Read it and follow all of it. If it isn't installed, do that step yourself as well as you can, and say which skill would have helped.
 
 ## Run record
 
